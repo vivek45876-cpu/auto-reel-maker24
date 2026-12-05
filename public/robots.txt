@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Allow: /about.html
+Allow: /privacy.html
+Allow: /terms.html
+Disallow: /autoreel-fixed.html

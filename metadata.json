@@ -1,0 +1,6 @@
+{
+  "name": "AutoReel Maker Pro",
+  "description": "Mobile-first and desktop auto-cut reel studio for creating beat-synced vertical status videos from photos, clips, custom audio, and kinetic captions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

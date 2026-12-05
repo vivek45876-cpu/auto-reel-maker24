@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AutoReel Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Kalam:wght@700&family=Noto+Sans+Devanagari:wght@700&family=Poppins:wght@700&family=Rozha+One&family=Tillana:wght@700&family=Yatra+One&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{background:#0d0f12;color:#fff;font-family:Arial,sans-serif;padding:10px;text-align:center;margin:0}
+.ad{background:#181b20;border:1px dashed #3a3f4a;color:#888;padding:6px;font-size:12px;max-width:420px;margin:8px auto;border-radius:8px;min-height:54px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.box{background:#16191f;border:1px solid #262b35;padding:15px;border-radius:14px;max-width:420px;margin:10px auto;display:flex;flex-direction:column;gap:11px;text-align:left}
+label{font-size:13px;color:#cbd5e1;font-weight:bold;margin-bottom:-4px;display:block}
+input,select,textarea{padding:10px;border-radius:8px;border:1px solid #333a45;background:#20242c;color:#fff;width:100%;font-size:14px;font-family:inherit}
+textarea{resize:none;min-height:58px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pick{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px;border-radius:8px;border:1px dashed #3d4654;background:#1e222a;color:#e2e8f0;font-size:13px;font-weight:bold;cursor:pointer;text-align:center}
+.pick input{display:none}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.th{position:relative;width:72px;height:98px;border-radius:8px;overflow:hidden;background:#000;border:1px solid #333;flex-shrink:0}
+.th img,.th video{width:100%;height:100%;object-fit:cover;display:block}
+.th .rm{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;border:none;background:rgba(0,0,0,0.85);color:#fff;font-size:13px;font-weight:bold;cursor:pointer;line-height:22px;padding:0}
+.th .mv{position:absolute;bottom:3px;width:22px;height:22px;border-radius:5px;border:none;background:rgba(0,0,0,0.8);color:#00e676;font-size:11px;font-weight:bold;cursor:pointer;padding:0}
+.th .mvl{left:3px}.th .mvr{right:3px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tbtn{background:#22262f;color:#fff;border:1px solid #333a45;padding:10px 8px;border-radius:8px;text-align:center;font-size:13px;cursor:pointer;font-weight:bold;min-height:46px;display:flex;align-items:center;justify-content:center}
+.tbtn.on{background:#00e676;color:#05140b;border-color:#00e676}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.chip{background:#232833;border:1px solid #384152;color:#e2e8f0;border-radius:99px;padding:6px 10px;font-size:11.5px;white-space:nowrap;cursor:pointer}
+.chip:active{background:#00e676;color:#05140b}
+.audioTrim{display:none;background:#1b2029;border:1px solid #2f3747;border-radius:10px;padding:11px;font-size:12px;color:#cbd5e1;flex-direction:column;gap:8px}
+.audioTrim audio{width:100%;height:38px;border-radius:8px}
+.aBarWrap{position:relative;height:14px;background:#262d3a;border-radius:99px;overflow:hidden;border:1px solid #364052}
+.aBarSel{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#00e676,#00b0ff);opacity:0.85}
+.aPlayHead{position:absolute;top:0;bottom:0;width:3px;background:#fff;display:none}
+.audioTrim input[type=range]{padding:0;margin:2px 0;accent-color:#00e676;border:none;background:transparent}
+.aMeta{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.aPrevBtn{background:#2563eb;color:#fff;border:none;border-radius:7px;padding:8px 13px;font-size:12px;font-weight:bold;cursor:pointer}
+.wm{background:#20242c;padding:10px 12px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:8px}
+.wbtn{background:#ff9100;color:#000;border:none;padding:8px 12px;border-radius:6px;font-weight:bold;cursor:pointer;font-size:12px;min-height:40px}
+.go,.cancelBtn{padding:13px;background:#00e676;color:#05140b;font-weight:bold;font-size:15px;border:none;border-radius:10px;cursor:pointer;width:100%;min-height:48px;text-align:center;display:block}
+.go:disabled{background:#475569;color:#94a3b8}
+.cancelBtn{background:#ef4444;color:#fff;display:none}
+.socBox{display:none;background:#1d222b;border:1px solid #2d3442;border-radius:10px;padding:10px;flex-direction:column;gap:8px}
+.socGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.sbtn{min-height:42px;border-radius:8px;border:none;font-weight:bold;font-size:13px;color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:8px}
+.wa{background:#25D366;color:#05200f}
+.ig{background:#E1306C}
+.fb{background:#1877F2}
+.tg{background:#0088cc}
+.cp{background:#2a303c;border:1px solid #3c4454}
+.bar{width:100%;height:7px;background:#262b35;border-radius:99px;overflow:hidden;display:none}
+.bar>div{height:100%;width:0%;background:#00e676;transition:width .2s}
+#msg{color:#fde047;text-align:center;font-size:13.5px;font-weight:bold;line-height:1.45}
+#cvWrap{display:none;width:100%;max-width:250px;margin:0 auto;aspect-ratio:9/16;background:#000;border-radius:10px;overflow:hidden;border:1px solid #2e3440;position:relative}
+#cv{width:100%;height:100%;display:block}
+.pvTag{position:absolute;top:7px;left:7px;background:rgba(0,0,0,0.65);color:#00e676;font-size:10px;font-weight:bold;padding:3px 7px;border-radius:99px}
+video#out{width:100%;max-width:270px;margin:0 auto;border-radius:10px;display:none;background:#000}
+</style>
+</head>
+<body>
+<h2 style="color:#00e676;margin:6px 0;font-size:20px">AutoReel Maker Pro</h2>
+
+<!-- 1. TOP BANNER AD (Adsterra 320x50 Banner Code Yahan Lagayein) -->
+<div class="ad" id="topAd">
+<script>
+  atOptions = {
+    'key' : '44e66729476b63ef7b8e490168673119',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script src="https://bicea.org/22/44e66729476b63ef7b8e490168673119"></script>
+</div>
+
+<div class="box">
+<label>1. टेम्प्लेट चुनें (Particles + Filter):</label>
+<div class="grid">
+<button type="button" id="t1" class="tbtn on" onclick="tpl(this,'bhakti','saturate(1.4) contrast(1.15)',3)">Bhakti Status</button>
+<button type="button" id="t2" class="tbtn" onclick="tpl(this,'love','sepia(0.28) saturate(1.35)',3.5)">Love Beat</button>
+<button type="button" id="t3" class="tbtn" onclick="tpl(this,'attitude','contrast(1.35) saturate(1.2)',2)">Attitude Cut</button>
+<button type="button" id="t4" class="tbtn" onclick="tpl(this,'birthday','saturate(1.5) brightness(1.08)',2.5)">Birthday Reel</button>
+</div>
+
+<label>2. फ़ोटो या वीडियो चुनें:</label>
+<label class="pick">
+  <span id="vLabel">+ फ़ोन से फ़ोटो / वीडियो जोड़ें</span>
+  <input type="file" id="vIn" accept="image/*,video/*" multiple onchange="onClipsSelected(this)">
+</label>
+<div class="thumbs" id="thumbStrip" style="display:none"></div>
+
+<label>3. पूरा गाना चुनें और रील का हिस्सा सेट करें (MP3):</label>
+<label class="pick" style="border-style:solid">
+  <span id="aLabel">गाना (MP3 / Audio) चुनें</span>
+  <input type="file" id="aIn" accept="audio/*" onchange="onAudioSelected(this)">
+</label>
+<div class="audioTrim" id="audioTrimBox">
+  <div class="aMeta">
+    <span>पूरा गाना: <b id="aFullTxt" style="color:#fff">00:00</b></span>
+    <span>चुना हिस्सा: <b id="aPartTxt" style="color:#00e676">00:00</b></span>
+  </div>
+  <audio id="audPreview" controls playsinline></audio>
+  <div class="aBarWrap">
+    <div class="aBarSel" id="aBarSel"></div>
+    <div class="aPlayHead" id="aPlayHead"></div>
+  </div>
+  <div>
+    <div class="aMeta"><span>शुरू (Start):</span><b id="aStartTxt" style="color:#00e676">00:00</b></div>
+    <input type="range" id="aStart" min="0" max="60" value="0" step="1" oninput="onAudioRange('start')">
+  </div>
+  <div>
+    <div class="aMeta"><span>खत्म (End):</span><b id="aEndTxt" style="color:#38bdf8">00:30</b></div>
+    <input type="range" id="aEnd" min="1" max="60" value="30" step="1" oninput="onAudioRange('end')">
+  </div>
+  <div class="aMeta">
+    <button type="button" class="aPrevBtn" id="aPrevBtn" onclick="toggleAudioPreview()">▶ चुना हिस्सा सुनें</button>
+    <button type="button" class="chip" onclick="resetFullSong()">पूरा गाना रखें</button>
+  </div>
+</div>
+
+<label>4. रील पर लिखने के लिए शायरी (Multi-Line):</label>
+<textarea id="cap" placeholder="उदा. जय श्री गणेश 🙏&#10;या नीचे से रेडी शायरी चुनें..." oninput="schedulePreview()"></textarea>
+<div class="chips" id="shayariChips"></div>
+
+<div class="row2">
+  <div>
+    <label>शायरी फ़ॉन्ट (Best Fonts):</label>
+    <select id="txtFont" onchange="onFontChanged()">
+      <option value="Kalam" selected>Kalam (सुंदर लिखावट)</option>
+      <option value="Rozha One">Rozha One (शाही बोल्ड)</option>
+      <option value="Yatra One">Yatra One (भक्ति आर्ट)</option>
+      <option value="Tillana">Tillana (स्टाइलिश ब्रश)</option>
+      <option value="Poppins">Poppins (मॉडर्न रील्स)</option>
+      <option value="Dancing Script">Dancing Script (रोमांटिक)</option>
+    </select>
+  </div>
+  <div>
+    <label>शायरी स्टाइल:</label>
+    <select id="txtStyle" onchange="schedulePreview()">
+      <option value="darkbox" selected>Dark Glass Box</option>
+      <option value="gold">Golden Glow (सुनहरा)</option>
+      <option value="neon">Neon Pink Glow</option>
+      <option value="whitepill">White Pill (Insta)</option>
+      <option value="nobox">Clean Shadow (बिना बॉक्स)</option>
+    </select>
+  </div>
+</div>
+
+<div class="row2">
+  <div>
+    <label>टेक्स्ट पोज़ीशन:</label>
+    <select id="txtPos" onchange="schedulePreview()">
+      <option value="bottom" selected>नीचे (Bottom)</option>
+      <option value="center">बीच में (Center)</option>
+      <option value="top">ऊपर (Top)</option>
+    </select>
+  </div>
+  <div>
+    <label>फ़ोटो फिट मोड:</label>
+    <select id="fitMode" onchange="schedulePreview()">
+      <option value="blur" selected>Blur Fit (पूरी फ़ोटो)</option>
+      <option value="cover">Full Crop (ज़ूम)</option>
+    </select>
+  </div>
+</div>
+
+<div class="row2">
+  <div>
+    <label>ट्रांज़िशन इफ़ेक्ट:</label>
+    <select id="trans">
+      <option value="flash" selected>Flash Cut</option>
+      <option value="fade">Smooth Fade</option>
+      <option value="slide">Slide Left</option>
+      <option value="zoom">Zoom Beat</option>
+    </select>
+  </div>
+  <div>
+    <label>रील की लंबाई:</label>
+    <select id="dur">
+      <option value="15">15 सेकंड</option>
+      <option value="20">20 सेकंड</option>
+      <option value="30" selected>30 सेकंड</option>
+      <option value="45">45 सेकंड</option>
+      <option value="60">60 सेकंड</option>
+      <option value="auto" id="durAutoOpt">गाने के हिस्से जितनी (Auto)</option>
+    </select>
+  </div>
+</div>
+
+<label>वीडियो क्वालिटी:</label>
+<select id="qual">
+  <option value="540" selected>Fast (540p - जल्दी बनेगी)</option>
+  <option value="720">HD Quality (720p - साफ़ क्वालिटी)</option>
+</select>
+
+<div class="wm">
+<span id="wmTxt">वॉटरमार्क: <b>ON</b></span>
+<button type="button" class="wbtn" id="wmBtn" onclick="noWm()">Remove Watermark (Ad)</button>
+</div>
+
+<div id="cvWrap"><span class="pvTag" id="pvTag">LIVE PREVIEW</span><canvas id="cv"></canvas></div>
+<video id="out" controls playsinline></video>
+
+<button type="button" class="go" id="btn" onclick="startNow()">Create Auto-Cut Reel</button>
+<button type="button" class="cancelBtn" id="cancelBtn" onclick="cancelRender()">Cancel Recording</button>
+
+<div class="bar" id="pBar"><div id="pFill"></div></div>
+<div id="msg">तैयार है! फ़ोटो या वीडियो चुनें और लाइव प्रीव्यू देखें।</div>
+
+<div class="socBox" id="socBox">
+  <div style="font-size:12px;color:#cbd5e1;font-weight:bold;text-align:center">Direct Social Media Share</div>
+  <div class="socGrid">
+    <a class="sbtn wa" id="waBtn" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <button type="button" class="sbtn ig" onclick="shareInstagram()">Instagram</button>
+    <a class="sbtn fb" id="fbBtn" href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
+    <a class="sbtn tg" id="tgBtn" href="#" target="_blank" rel="noopener noreferrer">Telegram</a>
+    <button type="button" class="sbtn cp" onclick="shareReel()">All Apps / Save</button>
+    <button type="button" class="sbtn cp" id="cpBtn" onclick="copyShareLink()">Copy Link</button>
+  </div>
+</div>
+</div>
+
+<!-- 2. BOTTOM BANNER AD (Adsterra 320x50 Banner Code Yahan Lagayein) -->
+<div class="ad" id="botAd">
+<script>
+  atOptions = {
+    'key' : '44e66729476b63ef7b8e490168673119',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script src="https://bicea.org/22/44e66729476b63ef7b8e490168673119"></script>
+</div>
+
+<div id="adBox" style="display:none;position:fixed;inset:0;background:#000;z-index:99;flex-direction:column">
+  <div style="background:#1e1e1e;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:8px">
+    <span style="color:#ffeb3b;font-weight:bold;font-size:13px">Sponsor Ad</span>
+    <a id="adDirectLink" href="#" target="_blank" rel="noopener noreferrer" style="color:#00e676;font-size:12px;font-weight:bold;text-decoration:underline">Open Ad</a>
+    <button type="button" id="cBtn" onclick="closeAd()" disabled style="background:#555;color:#fff;border:none;padding:7px 12px;border-radius:5px;font-weight:bold">Wait 5s...</button>
+  </div>
+  <iframe id="adFrm" src="" style="width:100%;height:100%;border:none;background:#fff"></iframe>
+</div>
+
+<video id="hv" style="display:none" playsinline muted loop></video>
+
+<script>
+// 3. ADSTERRA SMARTLINK URL YAHAN PASTE KAREIN (Remove Watermark ke liye):
+var smartLinkUrl = "https://asiafilm.org/4/fb91fe846e489b866f9389e0b52e9d87";
+var FALLBACK_API_ORIGIN = "https://ais-pre-zd7addkblr5l3242ar3jm7-885459752718.asia-northeast1.run.app";
+
+var tplId="bhakti",flt="saturate(1.4) contrast(1.15)",cut=3,wm=true;
+var selectedClips=[],selectedAudio=null;
+var audioDuration=0,audioStartSec=0,audioEndSec=0;
+var previewAudioUrl="",isPreviewAudioPlaying=false;
+var blob=null,blobUrl="",shareWatchUrl="",finalName="AutoReel.mp4",finalMime="video/mp4";
+var isRendering=false,cancelRequested=false,pvTimer=null;
+var $=id=>document.getElementById(id);
+
+var PRESETS={
+  bhakti:["जय श्री गणेश 🙏","हर हर महादेव 🔱","जय श्री राम 🚩","राधे राधे 🌸"],
+  love:["मेरी हर दुआ में तुम हो ❤️","तुम बिन अधूरा हूँ ✨","सच्चा प्यार ❤️‍🔥","हमेशा साथ निभाएंगे 💕"],
+  attitude:["अपना टाइम आएगा 🔥","शेर की दहाड़ ⚡","हम अपने नियम खुद बनाते हैं 😎","शांत हूँ कमजोर नहीं 💯"],
+  birthday:["Happy Birthday 🎂🎉","सदा खुश रहो 🥳","जन्मदिन की हार्दिक बधाई ✨","Party Time 🎈🎁"]
+};
+
+var PARTICLES=Array.from({length:22},(_,i)=>({
+  x:(i*0.173)%1,
+  y:(i*0.291)%1,
+  sp:0.18+((i*7)%10)*0.025,
+  sz:6+((i*3)%10),
+  col:["#ff4d6d","#ffd166","#06d6a0","#4cc9f0","#f72585"][i%5]
+}));
+
+function fmtTime(s){
+  s=Math.max(0,Math.round(s||0));
+  var m=Math.floor(s/60),sec=s%60;
+  return (m<10?"0":"")+m+":"+(sec<10?"0":"")+sec;
+}
+
+function setProgress(pct,text){
+  if(pct>=0){$("pBar").style.display="block";$("pFill").style.width=Math.min(100,Math.max(0,pct))+"%";}
+  if(text)$("msg").innerText=text;
+}
+
+function renderShayariChips(){
+  var box=$("shayariChips");
+  box.innerHTML="";
+  (PRESETS[tplId]||[]).forEach(function(txt){
+    var b=document.createElement("button");
+    b.type="button";b.className="chip";b.innerText=txt;
+    b.onclick=function(){$("cap").value=txt;schedulePreview();};
+    box.appendChild(b);
+  });
+}
+
+function renderClipStrip(){
+  var strip=$("thumbStrip");
+  strip.innerHTML="";
+  if(!selectedClips.length){
+    strip.style.display="none";
+    $("vLabel").innerText="+ फ़ोन से फ़ोटो / वीडियो जोड़ें";
+    if(!isRendering)$("cvWrap").style.display="none";
+    return;
+  }
+  strip.style.display="flex";
+  $("vLabel").innerText="+ और फ़ोटो / वीडियो जोड़ें ("+selectedClips.length+" selected)";
+  selectedClips.forEach(function(item,idx){
+    var wrap=document.createElement("div");wrap.className="th";
+    var media=document.createElement(item.kind==="video"?"video":"img");
+    media.src=item.url;
+    if(item.kind==="video"){media.muted=true;media.playsInline=true;}
+    var btn=document.createElement("button");btn.type="button";btn.className="rm";btn.innerText="×";
+    btn.onclick=function(){removeClip(idx);};
+    wrap.appendChild(media);wrap.appendChild(btn);
+
+    if(idx>0){
+      var ml=document.createElement("button");ml.type="button";ml.className="mv mvl";ml.innerText="◀";
+      ml.onclick=function(){moveClip(idx,-1);};
+      wrap.appendChild(ml);
+    }
+    if(idx<selectedClips.length-1){
+      var mr=document.createElement("button");mr.type="button";mr.className="mv mvr";mr.innerText="▶";
+      mr.onclick=function(){moveClip(idx,1);};
+      wrap.appendChild(mr);
+    }
+    strip.appendChild(wrap);
+  });
+  schedulePreview();
+}
+
+function moveClip(idx,dir){
+  var n=idx+dir;
+  if(n<0 || n>=selectedClips.length)return;
+  var tmp=selectedClips[idx];
+  selectedClips[idx]=selectedClips[n];
+  selectedClips[n]=tmp;
+  renderClipStrip();
+}
+
+function onClipsSelected(input){
+  var files=input.files;
+  if(!files || !files.length)return;
+  for(var i=0;i<files.length;i++){
+    var f=files.item(i);
+    var url=URL.createObjectURL(f);
+    var kind=f.type && f.type.indexOf("video")===0 ? "video" : "image";
+    var clip={file:f,url:url,kind:kind,imgEl:null};
+    if(kind==="image"){
+      (function(c){
+        var im=new Image();
+        im.onload=function(){c.imgEl=im;schedulePreview();};
+        im.src=c.url;
+      })(clip);
+    }
+    selectedClips.push(clip);
+  }
+  input.value="";
+  renderClipStrip();
+  setProgress(0,selectedClips.length+" क्लिप तैयार हैं! लाइव प्रीव्यू देखें या Create दबाएं।");
+}
+
+function removeClip(idx){
+  var removed=selectedClips.splice(idx,1)[0];
+  if(removed && removed.url)URL.revokeObjectURL(removed.url);
+  renderClipStrip();
+}
+
+function stopAudioPreview(){
+  var aud=$("audPreview");
+  if(aud){aud.pause();}
+  isPreviewAudioPlaying=false;
+  $("aPrevBtn").innerText="▶ चुना हिस्सा सुनें";
+  $("aPlayHead").style.display="none";
+}
+
+function updateAudioTrimUI(){
+  var dur=Math.max(1,audioDuration);
+  var part=Math.max(1,audioEndSec-audioStartSec);
+  $("aFullTxt").innerText=fmtTime(dur);
+  $("aStartTxt").innerText=fmtTime(audioStartSec);
+  $("aEndTxt").innerText=fmtTime(audioEndSec);
+  $("aPartTxt").innerText=fmtTime(part)+" ("+Math.round(part)+"s)";
+  $("durAutoOpt").innerText="गाने के हिस्से जितनी ("+Math.round(part)+"s Auto)";
+  var leftPct=(audioStartSec/dur)*100;
+  var widthPct=((audioEndSec-audioStartSec)/dur)*100;
+  $("aBarSel").style.left=leftPct+"%";
+  $("aBarSel").style.width=Math.max(2,widthPct)+"%";
+}
+
+function onAudioRange(which){
+  var sVal=+$("aStart").value;
+  var eVal=+$("aEnd").value;
+  if(which==="start"){
+    if(sVal>=eVal-1){eVal=Math.min(Math.ceil(audioDuration),sVal+1);$("aEnd").value=eVal;}
+  }else{
+    if(eVal<=sVal+1){sVal=Math.max(0,eVal-1);$("aStart").value=sVal;}
+  }
+  audioStartSec=sVal;
+  audioEndSec=Math.min(audioDuration,eVal);
+  updateAudioTrimUI();
+  var aud=$("audPreview");
+  if(aud && which==="start"){
+    try{aud.currentTime=audioStartSec;}catch(e){}
+    if(!isPreviewAudioPlaying){
+      aud.muted=false;aud.volume=1.0;
+      aud.play().catch(()=>{});
+    }
+  }
+}
+
+function resetFullSong(){
+  if(!audioDuration)return;
+  audioStartSec=0;
+  audioEndSec=audioDuration;
+  $("aStart").value=0;
+  $("aEnd").value=Math.ceil(audioDuration);
+  updateAudioTrimUI();
+  var aud=$("audPreview");
+  if(aud){
+    try{aud.currentTime=0;}catch(e){}
+    if(isPreviewAudioPlaying){aud.play().catch(()=>{});}
+  }
+}
+
+function toggleAudioPreview(){
+  var aud=$("audPreview");
+  if(!aud || !aud.src)return;
+  if(isPreviewAudioPlaying){stopAudioPreview();return;}
+  aud.muted=false;
+  aud.volume=1.0;
+  try{aud.currentTime=audioStartSec;}catch(e){}
+  aud.play().then(function(){
+    isPreviewAudioPlaying=true;
+    $("aPrevBtn").innerText="⏹ रोकें";
+    $("aPlayHead").style.display="block";
+  }).catch(function(err){
+    $("msg").innerText="गाना चलाने के लिए ऊपर दिए गए ऑडियो प्लेयर में ▶ Play बटन दबाएं।";
+  });
+}
+
+function onAudioSelected(input){
+  stopAudioPreview();
+  var aud=$("audPreview");
+  if(previewAudioUrl){URL.revokeObjectURL(previewAudioUrl);previewAudioUrl="";}
+  var f=input.files && input.files.length ? input.files.item(0) : null;
+  selectedAudio=f;
+  $("aLabel").innerText=f ? "Audio: "+f.name : "गाना (MP3 / Audio) चुनें";
+  if(!f){
+    aud.removeAttribute("src");aud.load();
+    $("audioTrimBox").style.display="none";
+    $("durAutoOpt").innerText="गाने के हिस्से जितनी (Auto)";
+    return;
+  }
+  $("audioTrimBox").style.display="flex";
+  previewAudioUrl=URL.createObjectURL(f);
+  aud.muted=false;
+  aud.volume=1.0;
+  aud.preload="auto";
+  aud.src=previewAudioUrl;
+  aud.load();
+
+  var metaApplied=false;
+  function initDuration(){
+    if(metaApplied && audioDuration>2)return;
+    var d=aud.duration;
+    if(!d || !isFinite(d))d=30;
+    metaApplied=true;
+    audioDuration=Math.max(2,d);
+    audioStartSec=0;
+    audioEndSec=audioDuration;
+    $("aStart").min=0;$("aStart").max=Math.max(1,Math.floor(audioDuration-1));$("aStart").value=0;
+    $("aEnd").min=1;$("aEnd").max=Math.ceil(audioDuration);$("aEnd").value=Math.ceil(audioDuration);
+    updateAudioTrimUI();
+  }
+
+  aud.onloadedmetadata=initDuration;
+  aud.oncanplay=function(){
+    initDuration();
+    if(!isRendering && !isPreviewAudioPlaying){
+      aud.play().catch(()=>{});
+    }
+  };
+  aud.onplay=function(){
+    isPreviewAudioPlaying=true;
+    $("aPrevBtn").innerText="⏹ रोकें";
+    $("aPlayHead").style.display="block";
+  };
+  aud.onpause=function(){
+    isPreviewAudioPlaying=false;
+    $("aPrevBtn").innerText="▶ चुना हिस्सा सुनें";
+  };
+  aud.ontimeupdate=function(){
+    if(!audioDuration)return;
+    var ct=aud.currentTime;
+    $("aPlayHead").style.display="block";
+    $("aPlayHead").style.left=Math.min(100,(ct/audioDuration)*100)+"%";
+    if(isPreviewAudioPlaying && (ct>=audioEndSec-0.08 || aud.ended)){
+      aud.currentTime=audioStartSec;
+      aud.play().catch(()=>{});
+    }
+  };
+  setProgress(0,"गाना लोड हो गया! सुनने के लिए ▶ बटन दबाएं और अपना पसंदीदा हिस्सा चुनें।");
+}
+
+function onFontChanged(){
+  var f=$("txtFont").value;
+  if(document.fonts && document.fonts.load){
+    var w=(f==="Rozha One"||f==="Yatra One")?"400":"700";
+    document.fonts.load(w+" 24px '"+f+"'").then(schedulePreview).catch(schedulePreview);
+  }
+  schedulePreview();
+}
+
+function tpl(el,id,f,c){
+  document.querySelectorAll(".tbtn").forEach(b=>b.className="tbtn");
+  el.className="tbtn on";tplId=id;flt=f;cut=c;
+  renderShayariChips();
+  schedulePreview();
+}
+
+function noWm(){
+  if(!smartLinkUrl)return closeAd();
+  $("adDirectLink").href=smartLinkUrl;
+  $("adFrm").src=smartLinkUrl;$("adBox").style.display="flex";
+  var s=5,c=$("cBtn");c.disabled=true;c.style.background="#555";c.innerText="Wait 5s...";
+  var t=setInterval(()=>{c.innerText="Wait "+(--s)+"s...";if(s<=0){clearInterval(t);c.disabled=false;c.style.background="#00e676";c.style.color="#000";c.innerText="Close Ad";}},1000);
+}
+
+function closeAd(){
+  $("adBox").style.display="none";$("adFrm").src="";wm=false;
+  $("wmTxt").innerHTML="वॉटरमार्क: <b style='color:#00e676'>REMOVED</b>";$("wmBtn").style.display="none";
+  schedulePreview();
+}
+
+function fillRoundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.lineTo(x+w-r,y);
+  ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r);
+  ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  ctx.lineTo(x+r,y+h);
+  ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+  ctx.lineTo(x,y+r);
+  ctx.quadraticCurveTo(x,y,x+r,y);
+  ctx.closePath();
+  ctx.fill();
+}
+
+function getCanvasFont(fontName,px){
+  if(fontName==="Rozha One")return "400 "+px+"px 'Rozha One','Noto Sans Devanagari',serif";
+  if(fontName==="Yatra One")return "400 "+px+"px 'Yatra One','Noto Sans Devanagari',sans-serif";
+  if(fontName==="Dancing Script")return "700 "+px+"px 'Dancing Script','Kalam',cursive";
+  if(fontName==="Kalam")return "700 "+px+"px 'Kalam','Noto Sans Devanagari',cursive";
+  if(fontName==="Tillana")return "700 "+px+"px 'Tillana','Noto Sans Devanagari',cursive";
+  return "700 "+px+"px 'Poppins','Noto Sans Devanagari',sans-serif";
+}
+
+function drawCaptionBox(ctx,w,h,text,pos){
+  if(!text.trim())return;
+  var fontName=$("txtFont").value;
+  var styleMode=$("txtStyle").value;
+  var fontSize=Math.round(w*(fontName==="Dancing Script"?0.056:0.048));
+  ctx.font=getCanvasFont(fontName,fontSize);
+  var maxW=w-72,rawLines=text.split(/\n/),lines=[];
+  rawLines.forEach(function(rl){
+    var words=rl.trim().split(/\s+/),cur="";
+    for(var i=0;i<words.length;i++){
+      var test=cur?(cur+" "+words[i]):words[i];
+      if(ctx.measureText(test).width>maxW && cur){lines.push(cur);cur=words[i];}
+      else cur=test;
+    }
+    if(cur)lines.push(cur);
+  });
+  if(!lines.length)return;
+  var lh=Math.round(fontSize*1.4);
+  var boxH=lines.length*lh+24;
+  var boxY=pos==="top"?58:(pos==="center"?(h-boxH)/2:(h-boxH-74));
+
+  ctx.save();
+  if(styleMode==="darkbox"){
+    ctx.fillStyle="rgba(0,0,0,0.62)";
+    fillRoundRect(ctx,22,boxY,w-44,boxH,14);
+    ctx.fillStyle="#ffffff";
+    ctx.shadowColor="rgba(0,0,0,0.85)";ctx.shadowBlur=6;
+  }else if(styleMode==="whitepill"){
+    ctx.fillStyle="rgba(255,255,255,0.92)";
+    fillRoundRect(ctx,24,boxY,w-48,boxH,16);
+    ctx.fillStyle="#111827";
+  }else if(styleMode==="gold"){
+    ctx.fillStyle="#ffd54f";
+    ctx.shadowColor="rgba(0,0,0,0.95)";ctx.shadowBlur=12;
+  }else if(styleMode==="neon"){
+    ctx.fillStyle="#ffffff";
+    ctx.shadowColor="#ff2e93";ctx.shadowBlur=16;
+  }else{
+    ctx.fillStyle="#ffffff";
+    ctx.shadowColor="rgba(0,0,0,0.95)";ctx.shadowBlur=12;
+  }
+
+  ctx.textAlign="center";
+  ctx.textBaseline="middle";
+  for(var j=0;j<lines.length;j++){
+    var ty=boxY+12+lh*(j+0.5);
+    if(styleMode==="gold" || styleMode==="neon" || styleMode==="nobox"){
+      ctx.lineWidth=4;ctx.strokeStyle="rgba(0,0,0,0.65)";
+      ctx.strokeText(lines[j],w/2,ty,w-60);
+    }
+    ctx.fillText(lines[j],w/2,ty,w-60);
+  }
+  ctx.restore();
+}
+
+function drawParticles(ctx,w,h,tSec){
+  ctx.save();
+  if(tplId==="attitude"){
+    var grad=ctx.createRadialGradient(w/2,h/2,w*0.25,w/2,h/2,h*0.7);
+    grad.addColorStop(0,"rgba(0,0,0,0)");
+    grad.addColorStop(1,"rgba(0,0,0,0.52)");
+    ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
+    ctx.strokeStyle="rgba(0,230,118,0.45)";
+    ctx.lineWidth=4;ctx.strokeRect(10,10,w-20,h-20);
+  }
+  PARTICLES.forEach(function(p,idx){
+    var dir=tplId==="birthday"?1:-1;
+    var py=((p.y+dir*tSec*p.sp)%1+1)%1*h;
+    var px=(p.x*w+Math.sin(tSec*2+idx)*16+w)%w;
+    if(tplId==="bhakti"){
+      ctx.fillStyle="rgba(255,215,90,0.65)";
+      ctx.beginPath();ctx.arc(px,py,p.sz*0.42,0,Math.PI*2);ctx.fill();
+    }else if(tplId==="love"){
+      ctx.font=(p.sz+8)+"px Arial";
+      ctx.fillStyle="rgba(255,77,120,0.72)";
+      ctx.fillText("❤",px,py);
+    }else if(tplId==="birthday"){
+      ctx.save();ctx.translate(px,py);ctx.rotate(tSec*3+idx);
+      ctx.fillStyle=p.col;ctx.fillRect(-p.sz/2,-p.sz/4,p.sz,p.sz*0.55);
+      ctx.restore();
+    }else{
+      ctx.fillStyle="rgba(255,255,255,0.22)";
+      ctx.fillRect(px,py,2.5,2.5);
+    }
+  });
+  ctx.restore();
+}
+
+function drawMediaFrame(ctx,w,h,src,isImg,zoom,alpha,offsetX,fitMode){
+  ctx.save();
+  ctx.globalAlpha=alpha;
+  ctx.translate(offsetX,0);
+  if(src){
+    var vw=(isImg?src.width:src.videoWidth)||540;
+    var vh=(isImg?src.height:src.videoHeight)||960;
+    if(fitMode==="blur"){
+      var bgSc=Math.max(w/vw,h/vh)*1.08;
+      ctx.save();
+      try{ctx.filter="blur(18px) brightness(0.55)";}catch(e){}
+      ctx.drawImage(src,(w-vw*bgSc)/2,(h-vh*bgSc)/2,vw*bgSc,vh*bgSc);
+      ctx.restore();
+      ctx.fillStyle="rgba(0,0,0,0.28)";ctx.fillRect(0,0,w,h);
+      var fgSc=Math.min(w/vw,h/vh)*zoom;
+      ctx.save();
+      try{ctx.filter=flt;}catch(e){}
+      ctx.drawImage(src,(w-vw*fgSc)/2,(h-vh*fgSc)/2,vw*fgSc,vh*fgSc);
+      ctx.restore();
+    }else{
+      var sc=Math.max(w/vw,h/vh)*zoom;
+      ctx.save();
+      try{ctx.filter=flt;}catch(e){}
+      ctx.drawImage(src,(w-vw*sc)/2,(h-vh*sc)/2,vw*sc,vh*sc);
+      ctx.restore();
+    }
+  }
+  ctx.restore();
+}
+
+function composeFrame(ctx,w,h,src,isImg,s,cutDur,clipIndex,tGlobal){
+  ctx.fillStyle="#000";ctx.fillRect(0,0,w,h);
+  var tr=$("trans").value;
+  var fit=$("fitMode").value;
+  var z=1+(s/cutDur)*(tr==="zoom"?0.2:0.11);
+  var alpha=1,offX=0;
+  if(clipIndex>0 && s<0.35){
+    var p=s/0.35;
+    if(tr==="fade")alpha=p;
+    if(tr==="slide")offX=(1-p)*w*0.55;
+  }
+  drawMediaFrame(ctx,w,h,src,isImg,z,alpha,offX,fit);
+  if(tr==="flash" && s<0.25 && clipIndex>0){
+    ctx.fillStyle="rgba(255,255,255,"+(0.25-s)*2.4+")";
+    ctx.fillRect(0,0,w,h);
+  }
+  drawParticles(ctx,w,h,tGlobal);
+  drawCaptionBox(ctx,w,h,$("cap").value,$("txtPos").value);
+  if(wm){
+    ctx.font="bold "+Math.round(w*0.032)+"px Arial";
+    ctx.fillStyle="rgba(255,255,255,0.85)";
+    ctx.textAlign="right";
+    ctx.fillText("Made with AutoReel",w-16,32);
+  }
+}
+
+function schedulePreview(){
+  if(isRendering || !selectedClips.length)return;
+  clearTimeout(pvTimer);
+  pvTimer=setTimeout(drawPreview,80);
+}
+
+function drawPreview(){
+  if(isRendering || !selectedClips.length)return;
+  var first=selectedClips[0];
+  $("out").style.display="none";
+  $("cvWrap").style.display="block";
+  $("pvTag").style.display="block";
+  var cv=$("cv"),ctx=cv.getContext("2d");
+  cv.width=540;cv.height=960;
+  if(first.kind==="image" && first.imgEl){
+    composeFrame(ctx,540,960,first.imgEl,true,0.6,cut,0,1.2);
+  }else{
+    composeFrame(ctx,540,960,null,true,0.6,cut,0,1.2);
+  }
+}
+
+function pickMime(){
+  var list=[
+    "video/mp4;codecs=avc1.42E01E,mp4a.40.2",
+    "video/mp4;codecs=avc1,mp4a.40.2",
+    "video/mp4;codecs=h264,aac",
+    "video/mp4",
+    "video/webm;codecs=vp8,opus",
+    "video/webm;codecs=vp9,opus",
+    "video/webm;codecs=h264",
+    "video/webm"
+  ];
+  for(var i=0;i<list.length;i++){
+    if(typeof MediaRecorder!=="undefined" && MediaRecorder.isTypeSupported(list[i]))return list[i];
+  }
+  return "";
+}
+
+async function uploadToOrigin(origin,videoBlob,name,mime){
+  var base=origin ? origin.replace(/\/$/,"") : "";
+  var res=await fetch(base+"/api/reels?name="+encodeURIComponent(name),{
+    method:"POST",headers:{"Content-Type":mime},body:videoBlob
+  });
+  if(!res.ok)throw new Error("HTTP "+res.status);
+  var data=await res.json();
+  var absOrigin=base || window.location.origin;
+  return data && data.watchUrl ? absOrigin+data.watchUrl : "";
+}
+
+async function uploadForShareLink(videoBlob,name,mime){
+  if(window.location.protocol.indexOf("http")===0){
+    try{return await uploadToOrigin("",videoBlob,name,mime);}catch(e){}
+  }
+  if(FALLBACK_API_ORIGIN){
+    try{return await uploadToOrigin(FALLBACK_API_ORIGIN,videoBlob,name,mime);}catch(e){}
+  }
+  return "";
+}
+
+function updateSocialLinks(){
+  var link=shareWatchUrl || window.location.href;
+  var cap=$("cap").value.trim().replace(/\n/g," ");
+  var text=(cap ? cap+" — " : "")+"AutoReel Pro par bani meri nayi reel dekhein:";
+  var full=text+" "+link;
+  $("waBtn").href="https://api.whatsapp.com/send?text="+encodeURIComponent(full);
+  $("fbBtn").href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(link);
+  $("tgBtn").href="https://t.me/share/url?url="+encodeURIComponent(link)+"&text="+encodeURIComponent(text);
+}
+
+async function copyShareLink(){
+  var link=shareWatchUrl || window.location.href;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    await navigator.clipboard.writeText(link).catch(()=>{});
+  }
+  $("cpBtn").innerText="Copied!";
+  $("msg").innerText="रील लिंक कॉपी हो गया! WhatsApp, Instagram या Facebook पर पेस्ट करें।";
+  setTimeout(()=>{$("cpBtn").innerText="Copy Link";},2500);
+}
+
+async function shareInstagram(){
+  if(blob && navigator.canShare){
+    try{
+      var file=new File([blob],finalName,{type:finalMime});
+      if(navigator.canShare({files:[file]})){
+        await navigator.share({files:[file],title:"AutoReel Video"});
+        $("msg").innerText="Instagram / Share शीट में रील भेज दी गई है!";
+        return;
+      }
+    }catch(err){if(err && err.name==="AbortError")return;}
+  }
+  await copyShareLink();
+  window.open("https://www.instagram.com/","_blank","noopener");
+}
+
+async function shareReel(){
+  if(!blob)return;
+  if(navigator.canShare){
+    try{
+      var file=new File([blob],finalName,{type:finalMime});
+      if(navigator.canShare({files:[file]})){
+        await navigator.share({files:[file],title:"AutoReel Video"});
+        $("msg").innerText="रील शेयर / सेव हो गई!";
+        return;
+      }
+    }catch(err){if(err && err.name==="AbortError")return;}
+  }
+  var link=shareWatchUrl || window.location.href;
+  if(navigator.share){
+    try{
+      await navigator.share({title:"AutoReel Video",text:"Meri nayi AutoReel video dekhein:",url:link});
+      return;
+    }catch(err){if(err && err.name==="AbortError")return;}
+  }
+  await copyShareLink();
+}
+
+function cancelRender(){
+  cancelRequested=true;
+  $("msg").innerText="रिकॉर्डिंग रोकी जा रही है...";
+}
+
+async function startNow(){
+  if(!selectedClips.length){
+    $("msg").innerText="पहले कम से कम एक फ़ोटो या वीडियो चुनें!";
+    return;
+  }
+  if(typeof MediaRecorder==="undefined"){
+    $("msg").innerText="यह ब्राउज़र/WebView वीडियो रिकॉर्डिंग सपोर्ट नहीं करता।";
+    return;
+  }
+
+  stopAudioPreview();
+  isRendering=true;cancelRequested=false;
+  $("btn").disabled=true;
+  $("cancelBtn").style.display="block";
+  $("socBox").style.display="none";
+  $("out").style.display="none";
+  $("cvWrap").style.display="block";
+  $("pvTag").style.display="none";
+  setProgress(5,"रील और गाना शुरू हो रहा है...");
+
+  if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl="";}
+  blob=null;shareWatchUrl="";
+  var audioCtx=null,ha=null,audioUrl="",destGain=null,silOsc=null,audioTracks=[];
+
+  // Synchronously initialize AudioContext on user tap so sound is never blocked!
+  if(selectedAudio){
+    audioUrl=URL.createObjectURL(selectedAudio);
+    ha=new Audio();
+    ha.src=audioUrl;
+    ha.playsInline=true;
+    ha.muted=false;
+    ha.volume=1.0;
+    ha.loop=false;
+    ha.preload="auto";
+    ha.load();
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(AC){
+        audioCtx=new AC();
+        audioCtx.resume().catch(()=>{});
+        var srcNode=audioCtx.createMediaElementSource(ha);
+        var dest=audioCtx.createMediaStreamDestination();
+        destGain=audioCtx.createGain();destGain.gain.value=1.0;
+        var spkGain=audioCtx.createGain();spkGain.gain.value=0.85;
+        srcNode.connect(destGain);
+        destGain.connect(dest);
+        destGain.connect(spkGain);
+        spkGain.connect(audioCtx.destination);
+        silOsc=audioCtx.createOscillator();
+        var silGain=audioCtx.createGain();
+        silGain.gain.value=0.00001;
+        silOsc.connect(silGain);silGain.connect(dest);silOsc.start();
+        audioTracks=dest.stream.getAudioTracks();
+      }
+    }catch(e){
+      var st=ha.captureStream?ha.captureStream():(ha.mozCaptureStream?ha.mozCaptureStream():null);
+      if(st)audioTracks=st.getAudioTracks();
+    }
+  }
+
+  try{
+    if(document.fonts && document.fonts.ready){
+      await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,900))]);
+    }
+
+    var qW=+$("qual").value===720?720:540;
+    var qH=qW===720?1280:960;
+    var bitrate=qW===720?2400000:1500000;
+    var cv=$("cv"),ctx=cv.getContext("2d");cv.width=qW;cv.height=qH;
+    var hv=$("hv");
+
+    if(ha){
+      await new Promise(r=>{ha.oncanplay=r;ha.onerror=r;setTimeout(r,1800);});
+      if(audioCtx && audioCtx.state==="suspended")await audioCtx.resume().catch(()=>{});
+      try{if(audioStartSec>0 && ha.duration>audioStartSec)ha.currentTime=audioStartSec;}catch(e){}
+      await ha.play().catch(()=>{});
+    }
+
+    var vs=cv.captureStream(24);
+    var mime=pickMime();
+    var stream=new MediaStream([...vs.getVideoTracks(),...audioTracks]);
+    var ch=[],rec;
+    try{
+      rec=mime?new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:bitrate}):new MediaRecorder(stream);
+    }catch(e){
+      try{rec=new MediaRecorder(stream);}
+      catch(e2){stream=new MediaStream([...vs.getVideoTracks()]);rec=new MediaRecorder(stream);}
+    }
+
+    rec.ondataavailable=e=>{if(e.data && e.data.size>0)ch.push(e.data);};
+    var stopped=new Promise(r=>{rec.onstop=r;});
+
+    var imgs=[];
+    for(var k=0;k<selectedClips.length;k++){
+      var item=selectedClips[k];
+      if(item.kind==="image"){
+        var im=item.imgEl || await new Promise(r=>{var x=new Image();x.onload=()=>r(x);x.onerror=()=>r(null);x.src=item.url;});
+        imgs.push({type:"img",el:im});
+      }else{
+        imgs.push({type:"vid",url:item.url});
+      }
+    }
+
+    var durVal=$("dur").value;
+    var tot=durVal==="auto"
+      ? (selectedAudio ? Math.min(90,Math.max(5,Math.round(audioEndSec-audioStartSec))) : 30)
+      : +durVal;
+
+    rec.start(250);
+    var n=Math.ceil(tot/cut),startAll=performance.now();
+
+    for(var i=0;i<n;i++){
+      if(cancelRequested)break;
+      var rem=Math.max(1,Math.round(tot-i*cut));
+      setProgress(Math.round(8+(i/n)*84),(selectedAudio?"🎵 गाना बज रहा है — ":"")+"कट "+(i+1)+"/"+n+" ("+rem+"s बाकी)...");
+      var clip=imgs[i%imgs.length],isImg=clip.type==="img";
+      if(!isImg){
+        await new Promise(r=>{
+          hv.onloadeddata=()=>{try{if(hv.duration>4)hv.currentTime=(i*2)%Math.max(1,hv.duration-3);}catch(e){}r();};
+          hv.onerror=r;hv.src=clip.url;hv.load();setTimeout(r,2200);
+        });
+        await hv.play().catch(()=>{});
+      }
+      var t0=performance.now();
+      await new Promise(r=>{
+        (function loop(){
+          var now=performance.now(),s=(now-t0)/1000,tGlobal=(now-startAll)/1000;
+          if(cancelRequested || s>=cut || tGlobal>=tot){if(!isImg)hv.pause();return r();}
+          if(ha && selectedAudio){
+            if(ha.paused && !ha.ended)ha.play().catch(()=>{});
+            if(audioEndSec>audioStartSec+0.5 && (ha.currentTime>=audioEndSec-0.06 || ha.ended)){
+              try{ha.currentTime=audioStartSec;}catch(e){}
+              ha.play().catch(()=>{});
+            }
+          }
+          if(destGain && audioCtx && tGlobal>tot-1.2){
+            var g=Math.max(0.05,(tot-tGlobal)/1.2);
+            destGain.gain.setValueAtTime(g,audioCtx.currentTime);
+          }
+          composeFrame(ctx,qW,qH,isImg?clip.el:hv,isImg,s,cut,i,tGlobal);
+          requestAnimationFrame(loop);
+        })();
+      });
+    }
+
+    if(ha)ha.pause();
+    if(silOsc){try{silOsc.stop();}catch(e){}}
+    if(rec.state!=="inactive")rec.stop();
+    await stopped;
+    if(audioUrl)URL.revokeObjectURL(audioUrl);
+    if(audioCtx)await audioCtx.close().catch(()=>{});
+
+    if(cancelRequested){
+      isRendering=false;
+      setProgress(0,"रिकॉर्डिंग कैंसिल कर दी गई।");
+      schedulePreview();
+      return;
+    }
+
+    var realMime=(rec.mimeType||mime||"video/webm").toLowerCase();
+    var isMp4=realMime.indexOf("mp4")>-1;
+    finalMime=isMp4?"video/mp4":"video/webm";
+    finalName="AutoReel_"+Date.now()+(isMp4?".mp4":".webm");
+
+    blob=new Blob(ch,{type:finalMime});
+    if(blob.size===0)throw new Error("Video 0 bytes ki bani.");
+    blobUrl=URL.createObjectURL(blob);
+
+    setProgress(95,"Share लिंक तैयार हो रहा है...");
+    shareWatchUrl=await uploadForShareLink(blob,finalName,finalMime);
+    updateSocialLinks();
+
+    $("cvWrap").style.display="none";
+    $("out").src=blobUrl;
+    $("out").muted=false;
+    $("out").volume=1.0;
+    $("out").style.display="block";
+    $("out").play().catch(()=>{});
+    $("socBox").style.display="flex";
+    setProgress(100,"रील तैयार है! वीडियो चलाकर आवाज़ और प्रीव्यू देखें, और नीचे से डायरेक्ट शेयर करें।");
+  }catch(e){
+    if(ha)ha.pause();
+    if(silOsc){try{silOsc.stop();}catch(err){}}
+    if(audioUrl)URL.revokeObjectURL(audioUrl);
+    if(audioCtx)await audioCtx.close().catch(()=>{});
+    $("msg").innerText="एरर: "+e.message;
+  }finally{
+    isRendering=false;
+    $("btn").disabled=false;
+    $("cancelBtn").style.display="none";
+  }
+}
+
+renderShayariChips();
+if(document.fonts && document.fonts.ready){document.fonts.ready.then(schedulePreview);}
+</script>
+
+<!-- 4. ADSTERRA SOCIAL BAR / POPUNDER SCRIPT YAHAN (</body> se bilkul pehle) PASTE KAREIN -->
+
+</body>
+</html>

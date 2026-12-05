@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>AutoReel Maker Pro – Free Beat-Sync Reel &amp; Video Editor</title>
+    <meta name="theme-color" content="#0B0D10" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="AutoReelPro" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <meta
+      name="description"
+      content="Create beat-synced vertical video reels and status clips from photos, videos, and custom audio with no watermark directly on your device."
+    />
+    <meta
+      name="keywords"
+      content="beat sync reel maker, auto cut video editor, photo to video reel online, no watermark reel maker, vertical video editor, status video maker"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AutoReel Maker Pro" />
+    <meta property="og:title" content="AutoReel Maker Pro – Free Beat-Sync Reel &amp; Video Editor" />
+    <meta
+      property="og:description"
+      content="Create beat-synced vertical video reels and status clips from photos, videos, and custom audio with no watermark directly on your device."
+    />
+    <meta property="og:image" content="/screenshots/desktop-studio.png" />
+    <meta property="og:image:alt" content="AutoReel Maker Pro timeline, live preview, and MP4 export studio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AutoReel Maker Pro – Free Beat-Sync Reel &amp; Video Editor" />
+    <meta
+      name="twitter:description"
+      content="Create beat-synced vertical video reels and status clips from photos, videos, and custom audio with no watermark directly on your device."
+    />
+    <meta name="twitter:image" content="/screenshots/desktop-studio.png" />
+    <script>
+      (function () {
+        var pageUrl = window.location.origin + window.location.pathname;
+        var canonical = document.createElement('link');
+        canonical.rel = 'canonical';
+        canonical.href = pageUrl;
+        document.head.appendChild(canonical);
+
+        var ogUrl = document.createElement('meta');
+        ogUrl.setAttribute('property', 'og:url');
+        ogUrl.content = pageUrl;
+        document.head.appendChild(ogUrl);
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "AutoReel Maker Pro",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "All",
+            "browserRequirements": "Requires HTML5 Canvas and WebCodecs/MediaRecorder support",
+            "description": "Create beat-synced vertical video reels and status clips from photos, videos, and custom audio with zero watermark directly on your device.",
+            "featureList": [
+              "Beat-synced auto cuts with custom audio waveform analysis",
+              "Zero watermark MP4 export in 9:16, 4:5, 1:1, and 16:9",
+              "Multi-clip trim, split, rotate, flip, and speed control",
+              "Voiceover recording with automatic music ducking",
+              "22 transitions, 8 cinema LUTs, speed ramps, and kinetic captions"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does AutoReel Maker Pro add a watermark to exported videos?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. AutoReel Maker Pro exports clean MP4 reels with zero watermark. You can optionally add your own creator handle if you want."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are my photos, video clips, and music uploaded to a server?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. All editing, beat detection, and MP4 rendering run 100% locally inside your browser or Android device."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which aspect ratios and social platforms are supported?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You can export in 9:16 for Instagram Reels, YouTube Shorts, TikTok, and WhatsApp Status, plus 4:5 Instagram Feed, 1:1 Square, and 16:9 widescreen."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use my own custom song and record a voiceover?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Select any MP3, WAV, or M4A audio file from your device, trim the song waveform, enable automatic beat-sync cuts, and optionally record a microphone voiceover with automatic music ducking."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Dancing+Script:wght@700&family=JetBrains+Mono:wght@500;600&family=Kalam:wght@700&family=Noto+Sans+Devanagari:wght@700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@700&family=Rozha+One&family=Tillana:wght@700&family=Yatra+One&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-[#0B0D10] text-slate-100 antialiased selection:bg-[#00E676]/30 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
