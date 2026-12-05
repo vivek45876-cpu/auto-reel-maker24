@@ -1661,7 +1661,7 @@ export default function App() {
         <div className="mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
           <div>
             <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white text-balance">
-              Auto-Cut Reel Studio
+              Auto Reel Maker 24
             </h1>
             <p className="text-sm text-slate-400 mt-1">
               Turn photos and video clips into beat-synced vertical MP4 reels with custom audio, cinema LUTs, and kinetic captions — processed 100% on your device.
