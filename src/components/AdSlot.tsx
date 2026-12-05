@@ -51,7 +51,7 @@ function ensureAdsenseHead(clientId: string) {
  * whenever VITE_ADSENSE_CLIENT is set, while staying disabled inside Android WebViews.
  */
 export const AdSenseHeadInit: React.FC = () => {
-  const adsenseClient = (import.meta.env.VITE_ADSENSE_CLIENT || '').trim();
+  const adsenseClient = (import.meta.env.VITE_ADSENSE_CLIENT || 'ca-pub-4483365410359526').trim();
 
   useEffect(() => {
     if (!adsenseClient || isAndroidNativeContainer()) return;
@@ -66,7 +66,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({ placement }) => {
   const adsterraHostRef = useRef<HTMLDivElement | null>(null);
 
   const inAndroidApp = isAndroidNativeContainer();
-  const adsenseClient = (import.meta.env.VITE_ADSENSE_CLIENT || '').trim();
+  const adsenseClient = (import.meta.env.VITE_ADSENSE_CLIENT || 'ca-pub-4483365410359526').trim();
   const adsenseSlot =
     placement === 'sidebar'
       ? (import.meta.env.VITE_ADSENSE_SLOT_SIDEBAR || '').trim()

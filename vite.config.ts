@@ -23,6 +23,7 @@ export default defineConfig(() => {
           'terms.html',
           'robots.txt',
           'sitemap.xml',
+          'ads.txt',
           'screenshots/mobile-studio.png',
           'screenshots/desktop-studio.png',
         ],
