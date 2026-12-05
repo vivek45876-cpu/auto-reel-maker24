@@ -4,3 +4,5 @@ Allow: /about.html
 Allow: /privacy.html
 Allow: /terms.html
 Disallow: /autoreel-fixed.html
+
+Sitemap: https://autoreelmaker24.in/sitemap.xml

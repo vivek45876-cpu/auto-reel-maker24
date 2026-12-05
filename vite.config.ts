@@ -22,6 +22,7 @@ export default defineConfig(() => {
           'privacy.html',
           'terms.html',
           'robots.txt',
+          'sitemap.xml',
           'screenshots/mobile-studio.png',
           'screenshots/desktop-studio.png',
         ],
