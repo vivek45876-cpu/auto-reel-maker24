@@ -1622,7 +1622,7 @@ export default function App() {
             href="#top"
             className="font-display text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0"
           >
-            AutoReel Pro
+            Auto Reel Maker 24
           </a>
 
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-400">
@@ -1635,11 +1635,11 @@ export default function App() {
             <a href="#effects" className="hover:text-white transition-colors whitespace-nowrap shrink-0">
               Effects
             </a>
-            <a href="#preview" className="hover:text-white transition-colors whitespace-nowrap shrink-0">
-              Preview
-            </a>
             <a href="#guide" className="hover:text-white transition-colors whitespace-nowrap shrink-0">
               Guide &amp; FAQ
+            </a>
+            <a href="/guides/" className="hover:text-white transition-colors whitespace-nowrap shrink-0">
+              Tutorials
             </a>
           </nav>
 
@@ -4031,8 +4031,14 @@ export default function App() {
 
       <footer className="border-t border-white/10 bg-[#0B0D10] py-4 px-4 sm:px-6 pb-20 lg:pb-4">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
-          <span>AutoReel Maker Pro — Global On-Device Video Studio</span>
+          <span>Auto Reel Maker 24 — Global On-Device Video Studio</span>
           <div className="flex items-center gap-4 flex-wrap">
+            <a
+              href="/guides/"
+              className="text-slate-300 hover:text-[#00E676] underline underline-offset-4 transition-colors"
+            >
+              Tutorials
+            </a>
             <a
               href="/about.html"
               target="_blank"

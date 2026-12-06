@@ -35,6 +35,11 @@
     Content-Type = "text/plain; charset=utf-8"
 
 [[redirects]]
+  from = "/guides"
+  to = "/guides/index.html"
+  status = 200
+
+[[redirects]]
   from = "/about"
   to = "/about.html"
   status = 200
